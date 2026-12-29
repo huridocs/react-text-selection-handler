@@ -5,9 +5,10 @@ import { TextSelection } from './TextSelection.js';
 interface HighlightProps {
   textSelection: TextSelection;
   color?: string;
+  style?: CSSProperties;
 }
 
-const Highlight: FunctionComponent<HighlightProps> = ({ textSelection, color }) => {
+const Highlight: FunctionComponent<HighlightProps> = ({ textSelection, color, style }) => {
   const regionId = useContext(SelectionRegionContext);
   return (
     <>
@@ -16,7 +17,7 @@ const Highlight: FunctionComponent<HighlightProps> = ({ textSelection, color }) 
           rectangle.regionId && regionId ? rectangle.regionId === regionId : true
         )
         .map(selectionRectangle => {
-          const style: CSSProperties = {
+          const rectangleStyle: CSSProperties = {
             top: selectionRectangle.top,
             left: selectionRectangle.left,
             width: selectionRectangle.width,
@@ -29,11 +30,12 @@ const Highlight: FunctionComponent<HighlightProps> = ({ textSelection, color }) 
             opacity: 0.5,
             backgroundColor: color || 'orange',
             zIndex: 1,
+            ...style,
           };
           return (
             <div
               className="highlight-rectangle"
-              style={style}
+              style={rectangleStyle}
               key={[selectionRectangle.top, selectionRectangle.left].join('')}
             />
           );
